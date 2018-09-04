@@ -64,6 +64,7 @@ class PlgUserSpamProtect extends JPlugin
         $this->form =& $form;
         $model = new SpamProtectModelSpamProtect($form);
         $this->model =& $model;
+
         // Frequency array for the user(ip, username, email))
         if ($cfg->get('stopforumspam') == 1) {
             $frequency = $model->stopForumSpam($form);

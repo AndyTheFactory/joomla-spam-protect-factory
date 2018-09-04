@@ -73,6 +73,7 @@
                 type="text"
                 class="inputbox"/>
     </fieldset>
+
     <fieldset
             name="filters"
             label="COM_SPAMPROTECT_FILTERS_CONFIG"
@@ -119,6 +120,11 @@
                 type="textarea"
                 rows="5">
         </field>
+
+        <field type="spacer" />
+        <field type="spacer" />
+        <field type="spacer" />
+
         <field
                 name="filter_keyword"
                 label="COM_SPAMPROTECT_CONFIG_FILTER_KEYWORD"
@@ -147,6 +153,11 @@
                     value="0">JNO
             </option>
         </field>
+        <field name="filter_keyword_check_method" label="Check method" description=""
+                type="list" default="exact">
+            <option value="exact">Exact keyword match</option>
+            <option value="containing">Containing keyword match</option>
+        </field>
         <field
                 name="keyword"
                 label="COM_SPAMPROTECT_CONFIG_KEYWORD"
@@ -154,6 +165,11 @@
                 type="textarea"
                 rows="5">
         </field>
+
+        <field type="spacer" />
+        <field type="spacer" />
+        <field type="spacer" />
+
         <field
                 name="filter_country"
                 label="COM_SPAMPROTECT_CONFIG_FILTER_COUNTRY"
@@ -176,6 +192,7 @@
                 rows="5">
         </field>
     </fieldset>
+
     <fieldset
             name="permissions"
             label="JCONFIG_PERMISSIONS_LABEL"

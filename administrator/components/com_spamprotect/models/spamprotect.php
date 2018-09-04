@@ -58,28 +58,39 @@ class SpamProtectModelSpamProtect extends JModelLegacy
 
         $cfg = JComponentHelper::getParams('com_spamprotect');
 
+        $checkMethod = $cfg->get('filter_keyword_check_method', 'exact');
+
         // Get custom keyword filter
-        $params = JComponentHelper::getParams('com_spamprotect')->get('keyword');
-        $params = explode(',', $params);
+        $keywords = JComponentHelper::getParams('com_spamprotect')->get('keyword');
+        $keywords = explode(',', $keywords);
+
+        array_walk($keywords, function (&$keyword) {
+            $keyword = strtolower(trim($keyword));
+        });
 
         // Email needs to be extracted.
         $email = strstr($email, '@', true);
 
         // return at first occurance of spam
-        if (in_array($email, $params)) {
+        if ($this->keywordIsSpam($email, $keywords, $checkMethod)) {
             return $email;
         }
 
-        if (in_array($username, $params) && $cfg->get('filter_keyword_username')) {
+        if ($cfg->get('filter_keyword_username') && $this->keywordIsSpam($username, $keywords, $checkMethod)) {
             return $username;
         }
 
         // Explode the name so we can check when "Stan Salah al-Din Smith"
         $name = explode(' ', $name);
-        $name = array_intersect($name, $params);
 
-        if ($name) {
-            return implode(' ', $name);
+        array_walk($name, function (&$name) {
+            $name = strtolower(trim($name));
+        });
+
+        foreach ($name as $namePart) {
+            if ($this->keywordIsSpam($namePart, $keywords, $checkMethod)) {
+                return $namePart;
+            }
         }
 
         return false;
@@ -263,4 +274,22 @@ class SpamProtectModelSpamProtect extends JModelLegacy
         return implode($glue, $retVal);
     }
 
+    private function keywordIsSpam($keyword, $spamList, $method = 'exact')
+    {
+        $keyword = strtolower($keyword);
+
+        if ('exact' === $method) {
+            return in_array($keyword, $spamList);
+        }
+
+        if ('containing' === $method) {
+            foreach ($spamList as $spamKeyword) {
+                if (substr_count($keyword, $spamKeyword)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
 } 
