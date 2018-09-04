@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <project name="Wall Factory Build Script" default="Main" basedir=".">
-    <property environment="env" />
-    <import file="${env.BUILD_SCRIPT_PATH}/Build/build.xml" />
+    <property environment="env"/>
+    <import file="${env.BUILD_SCRIPT_PATH}/Build/build.xml"/>
 </project>

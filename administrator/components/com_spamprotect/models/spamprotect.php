@@ -1,15 +1,4 @@
 <?php
-/**------------------------------------------------------------------------
-com_spamprotect -  Spam Protect 1.0.0
-------------------------------------------------------------------------
- * @author thePHPfactory
- * @copyright Copyright (C) 2014 SKEPSIS Consult SRL. All Rights Reserved.
- * @license - http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
- * Websites: http://www.thephpfactory.com
- * Technical Support: Forum - http://www.thephpfactory.com/forum/
--------------------------------------------------------------------------*/
-
-defined('_JEXEC') or die('Restricted access.');
 
 class SpamProtectModelSpamProtect extends JModelLegacy
 {
@@ -17,7 +6,7 @@ class SpamProtectModelSpamProtect extends JModelLegacy
 
     public function __construct($form)
     {
-		require_once(JPATH_SITE.'/administrator/components/com_spamprotect/helpers/helper.php');
+        require_once(JPATH_SITE . '/administrator/components/com_spamprotect/helpers/helper.php');
     }
 
     public function stopForumSpam($form = array(), $get = null)
@@ -30,48 +19,45 @@ class SpamProtectModelSpamProtect extends JModelLegacy
         // Build URL
         $url = 'http://www.stopforumspam.com/api?email=' . $email . '&username=' . $username . '&ip=' . $ip . '&f=json';
 
-		if (!$get)
-		{
-			$get = JSpamProtectHelper::remote_read_url($url);
-		}
+        if (!$get) {
+            $get = JSpamProtectHelper::remote_read_url($url);
+        }
 
         // You should contact your host if this triggers.
-        if (!$get)
-        {
+        if (!$get) {
             return "Your environement does not support any standard get methods. Please contact your host regarding: http_get, file_get_contents or cURL.";
         }
-        
+
         // Decode
         $response = json_decode($get);
 
-		
-		$cfg = JComponentHelper::getParams('com_spamprotect');
- 
-		if ($cfg->get('filter_stopforumspam_username'))
-		{
-			$frequency['username'] = $response->username->frequency;
-		}
-		
+
+        $cfg = JComponentHelper::getParams('com_spamprotect');
+
+        if ($cfg->get('filter_stopforumspam_username')) {
+            $frequency['username'] = $response->username->frequency;
+        }
+
         $frequency['email'] = $response->email->frequency;
         $frequency['ip'] = $response->ip->frequency;
-        
+
         // mockups for testing
-/*      $frequency['username'] = 3;
-        $frequency['email'] = 5;
-        $frequency['ip'] = 5;
-*/
+        /*      $frequency['username'] = 3;
+                $frequency['email'] = 5;
+                $frequency['ip'] = 5;
+        */
         return $frequency;
     }
-    
-    public function keyword ($form=array())
+
+    public function keyword($form = array())
     {
         // Begin taking data from the form
         $username = $form["jform"]['username'];
         $email = $form["jform"]['email1'];
         $name = $form["jform"]['name'];
-		
+
         $cfg = JComponentHelper::getParams('com_spamprotect');
-		
+
         // Get custom keyword filter
         $params = JComponentHelper::getParams('com_spamprotect')->get('keyword');
         $params = explode(',', $params);
@@ -80,100 +66,92 @@ class SpamProtectModelSpamProtect extends JModelLegacy
         $email = strstr($email, '@', true);
 
         // return at first occurance of spam
-        if (in_array($email, $params))
-        {
+        if (in_array($email, $params)) {
             return $email;
         }
 
-        if (in_array($username, $params) && $cfg->get('filter_keyword_username'))
-        {
+        if (in_array($username, $params) && $cfg->get('filter_keyword_username')) {
             return $username;
         }
-        
+
         // Explode the name so we can check when "Stan Salah al-Din Smith"
         $name = explode(' ', $name);
         $name = array_intersect($name, $params);
 
-        if ($name)
-        {
+        if ($name) {
             return implode(' ', $name);
         }
 
         return false;
     }
-    
-    function ip($form=array())
+
+    function ip($form = array())
     {
         $ip = $form["ip"];
-        
+
         $params = JComponentHelper::getParams('com_spamprotect')->get('ip');
         $params = explode(',', $params);
 
-        if (in_array($ip, $params))
-        {
+        if (in_array($ip, $params)) {
             return $ip;
         }
-        
+
         return false;
     }
-    
-    function domain($form=array())
+
+    function domain($form = array())
     {
         $email = $form["jform"]['email1'];
-        
+
         $params = JComponentHelper::getParams('com_spamprotect')->get('domain');
         $params = explode(',', $params);
-        
+
         $domain = substr(strrchr($email, "@"), 1);
-        
-        if (in_array($domain, $params))
-        {
+
+        if (in_array($domain, $params)) {
             return $domain;
         }
-        
+
         return false;
     }
 
-	public function country($form)
-	{
-		$ip = $form['ip'];
+    public function country($form)
+    {
+        $ip = $form['ip'];
 
-		if (!$ip)
-		{
-			return false;
-		}
+        if (!$ip) {
+            return false;
+        }
 
-		$helper = new JSpamProtectHelper;
+        $helper = new JSpamProtectHelper;
 
-		$url = 'http://www.freegeoip.net/json/' . $ip;
-		$get = $helper->remote_read_url($url);
+        $url = 'http://www.freegeoip.net/json/' . $ip;
+        $get = $helper->remote_read_url($url);
 
-		$response = json_decode($get);
-		$country = $response->country_code;
+        $response = json_decode($get);
+        $country = $response->country_code;
 
-		$params = JComponentHelper::getParams('com_spamprotect')->get('country');
-		$params = explode(',', $params);
+        $params = JComponentHelper::getParams('com_spamprotect')->get('country');
+        $params = explode(',', $params);
 
-		if (in_array($country, $params))
-		{
-			return $country;
-		}
+        if (in_array($country, $params)) {
+            return $country;
+        }
 
-		return false;
-	}
-    
+        return false;
+    }
+
     function log($form, $spammer, $action, $userid = null)
     {
-		// some null entries made it into the db somehow
-		//remove before going live
-		if ($action == null)
-		{
-			echo "something went terribly wrong".$form.$spammer.$action;
-			exit;
-		}
+        // some null entries made it into the db somehow
+        //remove before going live
+        if ($action == null) {
+            echo "something went terribly wrong" . $form . $spammer . $action;
+            exit;
+        }
 
         // Load the Table
-        JTable::addIncludePath(JPATH_ROOT.'/administrator/components/com_spamprotect/tables'); 
+        JTable::addIncludePath(JPATH_ROOT . '/administrator/components/com_spamprotect/tables');
 
         /*
   		public 'id' => null
@@ -201,97 +179,88 @@ class SpamProtectModelSpamProtect extends JModelLegacy
         $row->username = $form['jform']['username'];
         $row->user_id = $userid;
 
-		$row->store();
+        $row->store();
 
         return true;
     }
-    
+
     function logUpdate($log, $userid)
     {
         return true;
     }
-    
+
     function action($form, $spammer)
     {
         //var_dump($spammer, $form, JComponentHelper::getParams('com_spamprotect')->get('log_when')); exit;
         $action = null;
         $frequency = JComponentHelper::getParams('com_spamprotect')->get('frequency');
         $action = JComponentHelper::getParams('com_spamprotect')->get('action_against_spam');
-        
+
         // TODO check frequency and return if not spam
 
-		if (empty($spammer))
-		{
-			return null;
-		}
+        if (empty($spammer)) {
+            return null;
+        }
 
-        if ($action == 'allow')
-        {
-            return $action;    
-        }
-        
-        if ($action == 'reject')
-        {
-            return $action;   
-        }
-        
-        if ($action == 'block')
-        {
+        if ($action == 'allow') {
             return $action;
         }
-        
+
+        if ($action == 'reject') {
+            return $action;
+        }
+
+        if ($action == 'block') {
+            return $action;
+        }
+
         return $action;
     }
-    
+
     function block($user)
     {
         // Get com_users config
         $app = JFactory::getApplication();
         $cfg = $app->getParams("com_users");
         $activation = $cfg->get('useractivation');
-        
+
         // If admin activated, return
-        if ($activation == 2)
-        {
+        if ($activation == 2) {
             return;
         }
-        
+
         // As is, Block can be bypassed by the activation email, we will delete the activation token when Self activation
         JTable::addIncludePath(JPATH_LIBRARIES . '/joomla/table/user.php');
         $row =& JTable::getInstance('user', 'JTable');
-        
+
         $row->id = $user['id'];
-        
+
         // Self Activation
-        if ($activation == 1)
-        {
+        if ($activation == 1) {
             $row->activation = 0;
-            
+
         }
         elseif ($activation == 0) // No activation required, so we block him
         {
             $row->block = 1;
         }
-        
+
         $row->store();
-        
+
         return true;
     }
-    
+
     private function r_implode($glue, $pieces)
     {
-	   foreach($pieces as $r_pieces)
-	   {
-    		if(is_array($r_pieces))
-    		{
-      			$retVal[] = r_implode($glue, $r_pieces);
-    		}
-    		else	
-    		{
-      			$retVal[] = $r_pieces;
-    		}
-  	}
-  	return implode($glue, $retVal);
+        foreach ($pieces as $r_pieces) {
+            if (is_array($r_pieces)) {
+                $retVal[] = r_implode($glue, $r_pieces);
+            }
+            else {
+                $retVal[] = $r_pieces;
+            }
+        }
+        return implode($glue, $retVal);
     }
 
 } 
