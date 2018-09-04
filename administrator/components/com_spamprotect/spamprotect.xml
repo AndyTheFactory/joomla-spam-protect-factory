@@ -16,7 +16,7 @@
     </uninstall>
 
     <administration>
-        <files folder="admin">
+        <files folder="backend">
             <folder>helpers</folder>
             <folder>models</folder>
             <folder>sql</folder>
