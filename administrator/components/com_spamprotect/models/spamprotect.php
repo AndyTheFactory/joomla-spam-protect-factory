@@ -67,10 +67,7 @@ class SpamProtectModelSpamProtect extends JModelLegacy
         array_walk($keywords, function (&$keyword) {
             $keyword = strtolower(trim($keyword));
         });
-
-        // Email needs to be extracted.
-        $email = strstr($email, '@', true);
-
+        
         // return at first occurance of spam
         if ($this->keywordIsSpam($email, $keywords, $checkMethod)) {
             return $email;
@@ -92,6 +89,8 @@ class SpamProtectModelSpamProtect extends JModelLegacy
                 return $namePart;
             }
         }
+
+        die;
 
         return false;
     }
