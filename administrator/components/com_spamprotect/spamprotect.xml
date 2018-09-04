@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" version="3.8.0" method="upgrade">
+    <name>com_spamprotect</name>
+    <description>com_spamprotect_desc</description>
+
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+
+    <administration>
+        <files folder="admin">
+            <folder>helpers</folder>
+            <folder>models</folder>
+            <folder>sql</folder>
+            <folder>tables</folder>
+            <folder>views</folder>
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <filename>controller.php</filename>
+            <filename>spamprotect.php</filename>
+            <filename>index.html</filename>
+        </files>
+
+        <languages folder="admin">
+            <language tag="en-GB">languages/backend/en-GB.com_spamprotect.ini</language>
+            <language tag="en-GB">languages/backend/en-GB.com_spamprotect.sys.ini</language>
+        </languages>
+
+        <menu>com_spamprotect</menu>
+        <submenu>
+            <menu view="dashboard">com_spamprotect_dashboard</menu>
+            <menu view="logs">com_spamprotect_logs</menu>
+            <menu view="about">com_spamprotect_about</menu>
+        </submenu>
+    </administration>
+
+</extension>

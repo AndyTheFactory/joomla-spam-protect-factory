@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="3.0" type="plugin" group="user" method="upgrade">
+    <name>plg_user_spamprotect</name>
+    <description>thePHPfactory Spam Protect plugin, configuration is done in the component.</description>
+
+    <files>
+        <filename plugin="spamprotect">spamprotect.php</filename>
+        <filename>index.html</filename>
+    </files>
+
+    <languages>
+        <language tag="en-GB">en-GB.plg_user_spamprotect.ini</language>
+        <language tag="en-GB">en-GB.plg_user_spamprotect.sys.ini</language>
+    </languages>
+</extension>

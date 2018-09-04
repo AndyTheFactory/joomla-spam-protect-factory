@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<extension type="package" version="3.8" method="upgrade">
+    <name>Spam Protect Package</name>
+    <packagename>spamprotect</packagename>
+    <description>Spam Protect Install Package</description>
+
+    <files>
+        <file type="component" id="com_spamprotect">com_spamprotect.zip</file>
+        <file type="plugin" id="spamprotect" group="user">plg_user_spamprotect.zip</file>
+    </files>
+</extension>
