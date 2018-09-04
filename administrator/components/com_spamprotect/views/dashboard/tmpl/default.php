@@ -144,7 +144,7 @@ switch ($this->useractivation) {
                             href="index.php?option=com_users&task=user.edit&id=<?php echo $user->id; ?> "> <?php endif; ?><?php echo $user->username; ?></a>
                 </td>
                 <td class="center">
-                    <?php echo $user->timestamp; ?>
+                    <?php echo JHTML::_('date', $user->timestamp, 'Y-m-d H:i:s'); ?>
                 </td>
             </tr>
         <?php endforeach; ?>

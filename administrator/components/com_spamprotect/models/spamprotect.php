@@ -67,7 +67,7 @@ class SpamProtectModelSpamProtect extends JModelLegacy
         array_walk($keywords, function (&$keyword) {
             $keyword = strtolower(trim($keyword));
         });
-        
+
         // return at first occurance of spam
         if ($this->keywordIsSpam($email, $keywords, $checkMethod)) {
             return $email;
