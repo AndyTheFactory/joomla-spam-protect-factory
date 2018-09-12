@@ -90,8 +90,6 @@ class SpamProtectModelSpamProtect extends JModelLegacy
             }
         }
 
-        die;
-
         return false;
     }
 
