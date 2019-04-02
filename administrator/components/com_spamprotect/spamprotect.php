@@ -25,7 +25,6 @@ $enabled = JPluginHelper::isEnabled('user', 'spamprotect');
 
 // Enable user plugin.
 if (!$enabled) {
-
     $app->enqueueMessage(JText::_('COM_SPAMPROTECT_USER_PLUGIN_NOT_ON'), 'notice');
 
     //Uncomment to auto enable the plugin.
@@ -33,5 +32,4 @@ if (!$enabled) {
     $query = "UPDATE `#__extensions` SET `enabled`= '1' WHERE `name` = 'PLG_USER_SPAMPROTECT'";
     $db->setQuery($query);
     $db->execute();*/
-
 }

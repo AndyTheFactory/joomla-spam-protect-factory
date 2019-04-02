@@ -93,7 +93,7 @@ class SpamProtectModelSpamProtect extends JModelLegacy
         return false;
     }
 
-    function ip($form = array())
+    public function ip($form = array())
     {
         $ip = $form["ip"];
 
@@ -107,7 +107,7 @@ class SpamProtectModelSpamProtect extends JModelLegacy
         return false;
     }
 
-    function domain($form = array())
+    public function domain($form = array())
     {
         $email = $form["jform"]['email1'];
 
@@ -149,7 +149,7 @@ class SpamProtectModelSpamProtect extends JModelLegacy
         return false;
     }
 
-    function log($form, $spammer, $action, $userid = null)
+    public function log($form, $spammer, $action, $userid = null)
     {
         // some null entries made it into the db somehow
         //remove before going live
@@ -192,12 +192,12 @@ class SpamProtectModelSpamProtect extends JModelLegacy
         return true;
     }
 
-    function logUpdate($log, $userid)
+    public function logUpdate($log, $userid)
     {
         return true;
     }
 
-    function action($form, $spammer)
+    public function action($form, $spammer)
     {
         //var_dump($spammer, $form, JComponentHelper::getParams('com_spamprotect')->get('log_when')); exit;
         $action = null;
@@ -225,7 +225,7 @@ class SpamProtectModelSpamProtect extends JModelLegacy
         return $action;
     }
 
-    function block($user)
+    public function block($user)
     {
         // Get com_users config
         $app = JFactory::getApplication();

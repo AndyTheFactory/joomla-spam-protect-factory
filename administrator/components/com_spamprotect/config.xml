@@ -1,55 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <config>
-    <fieldset
-            name="general"
-            label="COM_SPAMPROTECT_GENERAL_CONFIG"
-            description="COM_SPAMPROTECT_GENERAL_CONFIG_DESC">
+    <fieldset name="general" label="COM_SPAMPROTECT_GENERAL_CONFIG" description="COM_SPAMPROTECT_GENERAL_CONFIG_DESC">
 
         <field
                 name="stopforumspam"
-                label="COM_SPAMPROTECT_CONFIG_STOPFORUMSPAM"
-                description="COM_SPAMPROTECT_CONFIG_STOPFORUMSPAM_DESC"
-                type="radio"
-                class="btn-group"
-                default="1">
-            <option
-                    value="1">JYES
-            </option>
-            <option
-                    value="0">JNO
-            </option>
+                label="COM_SPAMPROTECT_CONFIG_STOPFORUMSPAM" description="COM_SPAMPROTECT_CONFIG_STOPFORUMSPAM_DESC"
+                type="radio" class="switcher btn-group" default="1">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
         </field>
+
         <field
                 name="filter_stopforumspam_username"
                 label="COM_SPAMPROTECT_CONFIG_FILTER_STOPFORUMSPAM_USERNAME"
                 description="COM_SPAMPROTECT_CONFIG_FILTER_STOPFORUMSPAM_USERNAME_DESC"
-                type="radio"
-                default="0"
-                class="btn-group">
-            <option
-                    value="1">JYES
-            </option>
-            <option
-                    value="0">JNO
-            </option>
+                type="radio" default="0" class="switcher btn-group">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
         </field>
+
         <field
                 name="frequency"
-                label="COM_SPAMPROTECT_CONFIG_FREQUENCY"
-                description="COM_SPAMPROTECT_CONFIG_FREQUENCY_DESC"
-                type="text"
-                size="3"
-                default="5"
-                class=""
+                label="COM_SPAMPROTECT_CONFIG_FREQUENCY" description="COM_SPAMPROTECT_CONFIG_FREQUENCY_DESC"
+                type="text" size="3" default="5" class=""
         />
 
         <field
                 name="action_against_spam"
                 label="COM_SPAMPROTECT_CONFIG_ACTION_AGAINST_SPAM"
                 description="COM_SPAMPROTECT_CONFIG_ACTION_AGAINST_SPAM_DESC"
-                type="list"
-                class="inputbox">
+                type="list" class="inputbox">
             <option value="block">COM_SPAMPROTECT_CONFIG_BLOCK</option>
             <option value="allow">COM_SPAMPROTECT_CONFIG_ALLOW</option>
             <option value="reject">COM_SPAMPROTECT_CONFIG_REJECT</option>
@@ -57,11 +38,8 @@
 
         <field
                 name="log_when"
-                label="COM_SPAMPROTECT_CONFIG_LOG_WHEN"
-                description="COM_SPAMPROTECT_CONFIG_LOG_WHEN_DESC"
-                type="list"
-                multiple="multiple"
-                class="inputbox">
+                label="COM_SPAMPROTECT_CONFIG_LOG_WHEN" description="COM_SPAMPROTECT_CONFIG_LOG_WHEN_DESC"
+                type="list" multiple="multiple" class="inputbox">
             <option value="block">COM_SPAMPROTECT_CONFIG_LOG_BLOCKED</option>
             <option value="reject">COM_SPAMPROTECT_CONFIG_LOG_REJECTED</option>
         </field>
@@ -70,91 +48,57 @@
                 name="spam_redirect_url"
                 label="COM_SPAMPROTECT_CONFIG_SPAM_REDIRECT_URL"
                 description="COM_SPAMPROTECT_CONFIG_SPAM_REDIRECT_URL_DESC"
-                type="text"
-                class="inputbox"/>
+                type="text" class="inputbox"/>
     </fieldset>
 
     <fieldset
             name="filters"
-            label="COM_SPAMPROTECT_FILTERS_CONFIG"
-            description="COM_SPAMPROTECT_FILTERS_CONFIG_DESC">
+            label="COM_SPAMPROTECT_FILTERS_CONFIG" description="COM_SPAMPROTECT_FILTERS_CONFIG_DESC">
         <field
                 name="filter_ip"
-                label="COM_SPAMPROTECT_CONFIG_FILTER_IP"
-                description="COM_SPAMPROTECT_CONFIG_FILTER_IP_DESC"
-                type="radio"
-                default="0"
-                class="btn-group">
-            <option
-                    value="1">JYES
-            </option>
-            <option
-                    value="0">JNO
-            </option>
+                label="COM_SPAMPROTECT_CONFIG_FILTER_IP" description="COM_SPAMPROTECT_CONFIG_FILTER_IP_DESC"
+                type="radio" default="0" class="switcher btn-group">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
         </field>
         <field
                 name="ip"
-                label="COM_SPAMPROTECT_CONFIG_IP"
-                description="COM_SPAMPROTECT_CONFIG_IP_DESC"
-                type="textarea"
-                rows="5">
-        </field>
+                label="COM_SPAMPROTECT_CONFIG_IP" description="COM_SPAMPROTECT_CONFIG_IP_DESC"
+                type="textarea" rows="5"></field>
         <field
                 name="filter_domain"
-                label="COM_SPAMPROTECT_CONFIG_FILTER_DOMAIN"
-                description="COM_SPAMPROTECT_CONFIG_FILTER_DOMAIN_DESC"
-                type="radio"
-                default="0"
-                class="btn-group">
-            <option
-                    value="1">JYES
-            </option>
-            <option
-                    value="0">JNO
-            </option>
-        </field>
-        <field
-                name="domain"
-                label="COM_SPAMPROTECT_CONFIG_DOMAIN"
-                description="COM_SPAMPROTECT_CONFIG_DOMAIN_DESC"
-                type="textarea"
-                rows="5">
+                label="COM_SPAMPROTECT_CONFIG_FILTER_DOMAIN" description="COM_SPAMPROTECT_CONFIG_FILTER_DOMAIN_DESC"
+                type="radio" default="0" class="switcher btn-group">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
         </field>
 
-        <field type="spacer" />
-        <field type="spacer" />
-        <field type="spacer" />
+        <field
+                name="domain"
+                label="COM_SPAMPROTECT_CONFIG_DOMAIN" description="COM_SPAMPROTECT_CONFIG_DOMAIN_DESC"
+                type="textarea" rows="5"></field>
+
+        <field type="spacer"/>
+        <field type="spacer"/>
+        <field type="spacer"/>
 
         <field
                 name="filter_keyword"
-                label="COM_SPAMPROTECT_CONFIG_FILTER_KEYWORD"
-                description="COM_SPAMPROTECT_CONFIG_FILTER_KEYWORD_DESC"
-                type="radio"
-                default="0"
-                class="btn-group">
-            <option
-                    value="1">JYES
-            </option>
-            <option
-                    value="0">JNO
-            </option>
+                label="COM_SPAMPROTECT_CONFIG_FILTER_KEYWORD" description="COM_SPAMPROTECT_CONFIG_FILTER_KEYWORD_DESC"
+                type="radio" default="0" class="switcher btn-group">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
         </field>
         <field
                 name="filter_keyword_username"
                 label="COM_SPAMPROTECT_CONFIG_FILTER_KEYWORD_USERNAME"
                 description="COM_SPAMPROTECT_CONFIG_FILTER_KEYWORD_USERNAME_DESC"
-                type="radio"
-                default="0"
-                class="btn-group">
-            <option
-                    value="1">JYES
-            </option>
-            <option
-                    value="0">JNO
-            </option>
+                type="radio" default="0" class="switcher btn-group">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
         </field>
         <field name="filter_keyword_check_method" label="Check method" description=""
-                type="list" default="exact">
+               type="list" default="exact">
             <option value="exact">Exact keyword match</option>
             <option value="containing">Containing keyword match</option>
         </field>
@@ -166,47 +110,29 @@
                 rows="5">
         </field>
 
-        <field type="spacer" />
-        <field type="spacer" />
-        <field type="spacer" />
+        <field type="spacer"/>
+        <field type="spacer"/>
+        <field type="spacer"/>
 
         <field
                 name="filter_country"
-                label="COM_SPAMPROTECT_CONFIG_FILTER_COUNTRY"
-                description="COM_SPAMPROTECT_CONFIG_FILTER_COUNTRY_DESC"
-                type="radio"
-                default="0"
-                class="btn-group">
-            <option
-                    value="1">JYES
-            </option>
-            <option
-                    value="0">JNO
-            </option>
+                label="COM_SPAMPROTECT_CONFIG_FILTER_COUNTRY" description="COM_SPAMPROTECT_CONFIG_FILTER_COUNTRY_DESC"
+                type="radio" default="0" class="switcher btn-group">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
         </field>
         <field
                 name="country"
-                label="COM_SPAMPROTECT_CONFIG_COUNTRY"
-                description="COM_SPAMPROTECT_CONFIG_COUNTRY_DESC"
-                type="textarea"
-                rows="5">
+                label="COM_SPAMPROTECT_CONFIG_COUNTRY" description="COM_SPAMPROTECT_CONFIG_COUNTRY_DESC"
+                type="textarea" rows="5">
         </field>
     </fieldset>
 
     <fieldset
             name="permissions"
-            label="JCONFIG_PERMISSIONS_LABEL"
-            description="JCONFIG_PERMISSIONS_DESC"
-    >
+            label="JCONFIG_PERMISSIONS_LABEL" description="JCONFIG_PERMISSIONS_DESC">
         <field
-                name="rules"
-                type="rules"
-                label="JCONFIG_PERMISSIONS_LABEL"
-                class="inputbox"
-                validate="rules"
-                filter="rules"
-                component="com_spamprotect"
-                section="component"
-        />
+                name="rules" type="rules" label="JCONFIG_PERMISSIONS_LABEL" class="inputbox"
+                validate="rules" filter="rules" component="com_spamprotect" section="component"/>
     </fieldset>
 </config>

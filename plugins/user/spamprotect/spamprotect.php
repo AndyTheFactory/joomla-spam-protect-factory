@@ -1,47 +1,65 @@
 <?php
 
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
+
 class PlgUserSpamProtect extends JPlugin
 {
+    /**
+     * @var SpamProtectModelSpamProtect
+     */
+    private $model;
+
+    private $action;
+
+    private $spammer;
+
+    private $form;
+
+    /**
+     * @var \Joomla\Registry\Registry
+     */
+    private $cfg;
+
     public function __construct(& $subject, $config)
     {
         parent::__construct($subject, $config);
 
         $this->loadLanguage();
 
-        $app = JFactory::getApplication();
+        $app = Factory::getApplication();
 
         // no known need for this in the admin.
-        if ($app->isAdmin()) {
+        if ($app->isClient('administrator')) {
             return;
         }
 
-        $cfg = $app->getParams("com_spamprotect");
+        $config = \Joomla\CMS\Component\ComponentHelper::getParams('com_spamprotect');
 
         $component = JPATH_ADMINISTRATOR . "/components/com_spamprotect/spamprotect.php";
 
-        if (!$component) {
-            exit(JApplication::enqueueMessage("Spam Library Missing"));
+        if (!file_exists($component)) {
+            Factory::getApplication()->enqueueMessage("Spam Library Missing");
+            exit();
         }
 
-        if (!$cfg) {
-            exit(JApplication::enqueueMessage("no component/config"));
+        if (!$config->count()) {
+            Factory::getApplication()->enqueueMessage("no component/config");
+            exit();
         }
-
-        //$param = $cfg->get('paramName', defaultValue);
     }
 
     public function onUserBeforeSave($user, $isNew)
     {
+        $app = Factory::getApplication();
 
-        $app = JFactory::getApplication();
-
-        if ($app->isAdmin()) {
+        if ($app->isClient('administrator')) {
             return;
         }
 
-        $jinput = JFactory::getApplication()->input;
+        $jinput = $app->input;
 
-        $cfg = $app->getParams("com_spamprotect");
+        $cfg = \Joomla\CMS\Component\ComponentHelper::getParams('com_spamprotect');
         $this->cfg =& $cfg;
         $requestData = $jinput->post->get('jform', array(), 'array');
 
@@ -49,13 +67,10 @@ class PlgUserSpamProtect extends JPlugin
         //$model = JModelLegacy::getInstance('SpamProtect', 'SpamProtectModel');
         //$controller = JControllerLegacy::getInstance('SpamProtect', 'SpamProtect');
 
-        $form = array();
         $form = array(
             "ip"    => $_SERVER['REMOTE_ADDR'],
             "jform" => $requestData,
         );
-        //var_dump($form); exit;
-        $country = ""; //TODO
 
         // TODO whitelist would go here, exit the event if on whitelist.
 
@@ -127,38 +142,35 @@ class PlgUserSpamProtect extends JPlugin
                 $this->model->log($form, $this->spammer, $this->action);
             }
 
-            $spammerRedirectURLParam = JComponentHelper::getParams('com_spamprotect')->get('spam_redirect_url');
+            $spammerRedirectURLParam = $this->cfg->get('spam_redirect_url');
 
             if (is_numeric($spammerRedirectURLParam)) {
                 $spammerRedirectURLParam = 'index.php?option=com_content&view=article&id=' . $spammerRedirectURLParam;
             }
 
-            $this->url = ($spammerRedirectURLParam != null) ? $spammerRedirectURLParam : 'index.php';
+            $url = ($spammerRedirectURLParam != null) ? $spammerRedirectURLParam : 'index.php';
 
-            $app->redirect($this->url, JText::_('COM_SPAMPROTECT_SPAMMER_REJECT'), 'error');
+            $app->redirect($url, Text::_('COM_SPAMPROTECT_SPAMMER_REJECT'), 'error');
         }
-
     }
 
-    function onUserAfterSave($user, $isnew, $success, $msg)
+    public function onUserAfterSave($user, $isnew, $success, $msg)
     {
-        //var_dump($this->log, $this->spammer); exit;
-        $app = JFactory::getApplication();
+        $app = Factory::getApplication();
 
-        if ($app->isAdmin()) {
+        if ($app->isClient('administrator')) {
             return;
         }
 
         if ($this->action == 'block') {
-
             $this->model->block($user); // block or delete activation token.
 
             if (in_array('block', $this->cfg->get('log_when'))) {
                 $this->model->log($this->form, $this->spammer, $this->action, $user['id']);
             }
-            // TODO allow the admin to hide messages from spammers and seem normal.
-            $app->enqueueMessage(JText::_('COM_SPAMPROTECT_SPAMMER_BLOCK'), 'warning');
 
+            // TODO allow the admin to hide messages from spammers and seem normal.
+            $app->enqueueMessage(Text::_('COM_SPAMPROTECT_SPAMMER_BLOCK'), 'warning');
         }
 
         // Spammers get logged
