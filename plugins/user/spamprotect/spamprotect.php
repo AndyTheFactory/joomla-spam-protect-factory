@@ -128,7 +128,8 @@ class PlgUserSpamProtect extends JPlugin
         }
 
         if ($cfg->get('filter_country') == 1) {
-            $country = $model->country($form);
+            $ip = $form['ip'];
+            $country = $model->country($ip);
 
             if ($country) {
                 $this->spammer['country'] = $country;

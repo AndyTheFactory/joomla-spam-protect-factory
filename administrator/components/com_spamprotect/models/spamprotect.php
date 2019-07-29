@@ -148,23 +148,21 @@ class SpamProtectModelSpamProtect extends JModelLegacy
         return false;
     }
 
-    public function country($form)
+    public function country($ip)
     {
-        $ip = $form['ip'];
-
         if (!$ip) {
             return false;
         }
 
         $helper = new JSpamProtectHelper;
 
-        $url = 'http://www.freegeoip.net/json/' . $ip;
+        $url = 'https://freegeoip.app/json/' . $ip;
         $get = $helper->remote_read_url($url);
 
         $response = json_decode($get);
         $country = $response->country_code;
 
-        $params = JComponentHelper::getParams('com_spamprotect')->get('country');
+        $params = ComponentHelper::getParams('com_spamprotect')->get('country');
         $params = explode(',', $params);
 
         if (in_array($country, $params)) {
