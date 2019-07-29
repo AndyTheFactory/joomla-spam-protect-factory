@@ -51,6 +51,8 @@ class PlgUserSpamProtect extends JPlugin
 
     public function onUserBeforeSave($user, $isNew)
     {
+        require_once JPATH_ADMINISTRATOR . '/components/com_spamprotect/vendor/autoload.php';
+
         $app = Factory::getApplication();
 
         if ($app->isClient('administrator')) {
@@ -117,7 +119,8 @@ class PlgUserSpamProtect extends JPlugin
         }
 
         if ($cfg->get('filter_domain') == 1) {
-            $domain = $model->domain($form);
+            $email = $form["jform"]['email1'];
+            $domain = $model->domain($email);
 
             if ($domain) {
                 $this->spammer['domain'] = $domain;

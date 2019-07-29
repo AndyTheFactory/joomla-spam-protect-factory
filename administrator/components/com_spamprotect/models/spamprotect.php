@@ -1,5 +1,8 @@
 <?php
 
+use Email\Parse;
+use Joomla\CMS\Component\ComponentHelper;
+
 class SpamProtectModelSpamProtect extends JModelLegacy
 {
     protected $form;
@@ -107,16 +110,38 @@ class SpamProtectModelSpamProtect extends JModelLegacy
         return false;
     }
 
-    public function domain($form = array())
+    public function domain($email)
     {
-        $email = $form["jform"]['email1'];
+        $params = ComponentHelper::getParams('com_spamprotect')->get('domain');
+        $blacklist = explode(',', $params);
 
-        $params = JComponentHelper::getParams('com_spamprotect')->get('domain');
-        $params = explode(',', $params);
+        array_walk($blacklist, function (&$element) {
+            $element = trim($element);
+        });
 
-        $domain = substr(strrchr($email, "@"), 1);
+        $parsed = Parse::getInstance()->parse($email);
 
-        if (in_array($domain, $params)) {
+        if (!$parsed['success']) {
+            throw new Exception('Could not parse email address.');
+        }
+
+        $address = $parsed['email_addresses'][0];
+
+        if (true === $address['invalid']) {
+            throw new Exception(sprintf('Email address %s does not look like an email address (%s).', $email, $address['invalid_reason']));
+        }
+
+        $domain = $address['domain'];
+
+        $explode = explode('.', $domain);
+        $extension = end($explode);
+        $wildcardDomain = '*.' . $extension;
+
+        if (in_array($domain, $blacklist)) {
+            return $domain;
+        }
+
+        if (in_array($wildcardDomain, $blacklist)) {
             return $domain;
         }
 
