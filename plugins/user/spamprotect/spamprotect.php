@@ -59,6 +59,10 @@ class PlgUserSpamProtect extends JPlugin
             return;
         }
 
+        if (!$isNew) {
+            return;
+        }
+
         $jinput = $app->input;
 
         $cfg = \Joomla\CMS\Component\ComponentHelper::getParams('com_spamprotect');
